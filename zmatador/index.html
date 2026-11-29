@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Zmatador — smart Notion templates for budgets, students and freelancers, available on Etsy.">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Zmatador Notion Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: brand-led (Etsy banner: stone + ink, serif caps). Hero copy beside a live Notion-style dashboard mock; values strip; filterable product grid with drawn mini-pages; 3-step how-it-works; shop CTA */
+:root {
+  --bg: #F2EFEA;
+  --paper: #FBFAF7;
+  --ink: #23211E;
+  --ink-2: #5E5A53;
+  --line: #E0DAD0;
+  --tint: #E9E4DA;
+  --sage: #6E7F63;
+  --sage-soft: #E3E8DC;
+  --sage-ink: #46553D;
+  --btn: #23211E;
+  --btn-ink: #FBFAF7;
+  --bar: #B9AE9C;
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #181715; --paper: #211F1C; --ink: #EDE8DF; --ink-2: #ADA699; --line: #34312C; --tint: #2A2824;
+    --sage: #A3B596; --sage-soft: #2B3227; --sage-ink: #BFD0B2; --btn: #EDE8DF; --btn-ink: #181715; --bar: #6F675B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #181715; --paper: #211F1C; --ink: #EDE8DF; --ink-2: #ADA699; --line: #34312C; --tint: #2A2824;
+  --sage: #A3B596; --sage-soft: #2B3227; --sage-ink: #BFD0B2; --btn: #EDE8DF; --btn-ink: #181715; --bar: #6F675B;
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+#templates { scroll-margin-top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 4px; }
+.caps { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
+.label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
+
+/* nav */
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 22px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.logo-mark { width: 30px; height: 30px; border: 1.5px solid var(--ink); border-radius: 6px; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+.nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--paper); }
+.lang button { font: inherit; font-size: .8rem; font-weight: 600; border: 0; background: transparent; color: var(--ink-2); padding: 4px 14px; min-height: 40px; min-width: 44px; border-radius: 999px; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.lang button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer; transition: opacity .2s ease, transform .2s ease, border-color .2s ease; }
+.btn-dark { background: var(--btn); color: var(--btn-ink); }
+.btn-dark:hover { opacity: .88; transform: translateY(-1px); }
+.btn-line { border: 1px solid var(--ink); }
+.btn-line:hover { background: var(--tint); }
+.btn svg { width: 16px; height: 16px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding-block: 36px 80px; }
+.hero > * { min-width: 0; }
+.hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; text-transform: uppercase; letter-spacing: .02em; margin-top: 14px; }
+.hero .lede { margin-top: 22px; font-size: 1.08rem; color: var(--ink-2); max-width: 32em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.trio { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 34px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .16em; font-size: .95rem; color: var(--ink-2); }
+.trio span { display: inline-flex; align-items: center; gap: 18px; }
+.trio span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--bar); }
+.trio { column-gap: 18px; }
+@media (max-width: 520px) { .trio span + span::before { display: none; } }
+
+/* notion mock */
+.mock { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.mock-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .72rem; color: var(--ink-2); }
+.mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: inline-block; }
+.mock-bar span { margin-inline-start: 8px; }
+.mock-body { padding: 22px 24px 24px; display: grid; gap: 18px; }
+.page-title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.25rem; }
+.page-ico { width: 30px; height: 30px; border-radius: 6px; background: var(--tint); display: grid; place-items: center; }
+.page-ico svg { width: 18px; height: 18px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.kpi small { display: block; font-size: .7rem; color: var(--ink-2); }
+.kpi b { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mock-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.mock-grid > * { min-width: 0; }
+table.nt { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.nt th { text-align: start; font-weight: 500; color: var(--ink-2); padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.nt td { padding: 7px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nt td.num { text-align: end; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: .7rem; background: var(--tint); }
+.tag.g { background: var(--sage-soft); color: var(--sage-ink); }
+.cats { display: grid; gap: 9px; align-content: start; }
+.cat { font-size: .75rem; }
+.cat div { display: flex; justify-content: space-between; color: var(--ink-2); margin-bottom: 4px; }
+.track { height: 6px; background: var(--tint); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--ink); border-radius: 999px; transform-origin: left; animation: grow 1s .3s cubic-bezier(.2,.8,.2,1) both; }
+.fill.s { background: var(--sage); }
+.fill.b { background: var(--bar); }
+@keyframes grow { from { transform: scaleX(.05); } to { transform: none; } }
+
+/* sections */
+section.block { padding-block: 84px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 32px; flex-wrap: wrap; margin-bottom: 40px; }
+.sec-head h2 { font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; margin-top: 8px; }
+.sec-head p { color: var(--ink-2); max-width: 30em; }
+
+/* values */
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.val { padding-inline-end: 32px; min-width: 0; }
+.val + .val { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); }
+.val h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.val p { color: var(--ink-2); }
+
+/* filters + products */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 7px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.prod { display: flex; flex-direction: column; text-decoration: none; min-width: 0; }
+.thumb { aspect-ratio: 5 / 4; max-width: 100%; background: var(--tint); border-radius: 10px; padding: 14px; display: flex; transition: transform .25s ease; }
+.prod:hover .thumb { transform: translateY(-3px); }
+.mini { flex: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; min-width: 0; }
+.mini-h { display: flex; align-items: center; gap: 6px; font-size: .62rem; font-weight: 600; }
+.mini-h i { width: 12px; height: 12px; border-radius: 3px; background: var(--tint); display: inline-block; }
+.ln { height: 5px; border-radius: 3px; background: var(--line); }
+.ln.d { background: var(--ink); opacity: .75; }
+.ln.s { background: var(--sage); }
+.rows { display: grid; gap: 5px; }
+.row { display: grid; grid-template-columns: 1fr .5fr .35fr; gap: 6px; }
+.blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; flex: 1; }
+.blocks div { border: 1px solid var(--line); border-radius: 4px; padding: 5px; display: grid; gap: 4px; align-content: start; }
+.bars { display: flex; align-items: flex-end; gap: 4px; flex: 1; padding-top: 4px; }
+.bars span { flex: 1; background: var(--bar); border-radius: 2px 2px 0 0; }
+.bars span:nth-child(even) { background: var(--ink); opacity: .7; }
+.ring { width: 46px; height: 46px; border-radius: 50%; background: conic-gradient(var(--sage) 0 68%, var(--tint) 68% 100%); display: grid; place-items: center; flex: none; }
+.ring::after { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.week span { aspect-ratio: 1; border-radius: 2px; background: var(--tint); }
+.week span.on { background: var(--sage); }
+.prod-info { padding-top: 12px; display: grid; gap: 4px; }
+.prod-cat { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.prod h3 { font-size: .98rem; font-weight: 600; line-height: 1.4; }
+.prod-desc { font-size: .85rem; color: var(--ink-2); }
+.prod-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+.prod-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.prod-link { font-size: .82rem; color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; }
+.prod:hover .prod-link { color: var(--ink); text-decoration: underline; }
+.fine { margin-top: 26px; font-size: .82rem; color: var(--ink-2); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 26px; min-width: 0; }
+.step-n { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--sage); }
+.step h3 { font-size: 1.08rem; font-weight: 600; margin: 14px 0 8px; }
+.step p { color: var(--ink-2); font-size: .95rem; }
+
+/* final */
+.final { text-align: center; padding-block: 100px; border-top: 1px solid var(--line); }
+.final h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.6rem); text-transform: uppercase; letter-spacing: .03em; line-height: 1.05; }
+.final p { color: var(--ink-2); margin: 16px auto 30px; max-width: 34em; }
+.final .cta-row { justify-content: center; }
+footer { border-top: 1px solid var(--line); padding-block: 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .82rem; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fill { animation: none; }
+  .btn, .thumb, .lang button, .filters button { transition: none; }
+}
+@media (max-width: 1000px) { .products { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+  .values, .steps { grid-template-columns: 1fr; gap: 24px; }
+  .val, .val + .val { padding-inline: 0; border-inline-start: 0; }
+  .val + .val { padding-top: 24px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 520px) {
+  .products { grid-template-columns: 1fr; gap: 0; }
+  .prod { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: start; padding-block: 16px; border-top: 1px solid var(--line); }
+  .prod:first-child { border-top: 0; padding-top: 0; }
+  .thumb { aspect-ratio: 4 / 5; padding: 8px; border-radius: 8px; }
+  .mini { padding: 7px; gap: 5px; }
+  .mini-h span { display: none; }
+  .prod-info { padding-top: 0; }
+  .prod-foot { flex-wrap: wrap; gap: 2px 10px; }
+  .mock-grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .kpi { padding: 8px; }
+  .kpi b { font-size: .9rem; }
+}
+</style>
+</head>
+<body>
+<div id="page" lang="en">
+  <div class="wrap">
+    <header class="nav">
+      <a class="logo" href="https://zmatador.etsy.com" target="_blank" rel="noopener"><span class="logo-mark" aria-hidden="true">Z</span>Zmatador</a>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-fr" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+        <a class="btn btn-dark" href="https://zmatador.etsy.com" target="_blank" rel="noopener"><span data-i18n="navCta">Visit the Etsy shop</span></a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="label" data-i18n="eyebrow">Elevate your productivity</span>
+        <h1 data-i18n="h1">Smart Notion templates</h1>
+        <p class="lede" data-i18n="lede">Ready-made Notion workspaces for your budget, your studies and your freelance business. Duplicate the template, fill in your numbers, and the dashboards update on their own.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="#templates"><span data-i18n="cta1">See the 8 templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn btn-line" href="https://zmatador.etsy.com" target="_blank" rel="noopener" data-i18n="cta2">Shop on Etsy</a>
+        </div>
+        <div class="trio"><span data-i18n="t1">Minimalist</span><span data-i18n="t2">Functional</span><span data-i18n="t3">Aesthetic</span></div>
+      </div>
+
+      <div class="mock" role="img" data-i18n-aria="mockAria" aria-label="Preview of a Notion budget dashboard with income, expenses, savings and spending by category">
+        <div class="mock-bar"><i></i><i></i><i></i><span data-i18n="mockPath">Workspace / Finance / Monthly budget</span></div>
+        <div class="mock-body">
+          <div class="page-title"><span class="page-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span><span data-i18n="mockTitle">Monthly Budget</span></div>
+          <div class="kpis">
+            <div class="kpi"><small data-i18n="k1">Income</small><b>12 400</b></div>
+            <div class="kpi"><small data-i18n="k2">Spent</small><b>8 160</b></div>
+            <div class="kpi"><small data-i18n="k3">Saved</small><b>4 240</b></div>
+          </div>
+          <div class="mock-grid">
+            <table class="nt">
+              <thead><tr><th data-i18n="th1">Expense</th><th data-i18n="th2">Category</th><th class="num" data-i18n="th3">Amount</th></tr></thead>
+              <tbody>
+                <tr><td data-i18n="r1">Groceries</td><td><span class="tag" data-i18n="c1">Food</span></td><td class="num">640</td></tr>
+                <tr><td data-i18n="r2">Internet</td><td><span class="tag" data-i18n="c2">Bills</span></td><td class="num">299</td></tr>
+                <tr><td data-i18n="r3">Train ticket</td><td><span class="tag" data-i18n="c3">Transport</span></td><td class="num">125</td></tr>
+                <tr><td data-i18n="r4">Emergency fund</td><td><span class="tag g" data-i18n="c4">Savings</span></td><td class="num">1 000</td></tr>
+              </tbody>
+            </table>
+            <div class="cats">
+              <div class="cat"><div><span data-i18n="c1">Food</span><span>72%</span></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
+              <div class="cat"><div><span data-i18n="c2">Bills</span><span>48%</span></div><div class="track"><div class="fill b" style="width:48%"></div></div></div>
+              <div class="cat"><div><span data-i18n="c3">Transport</span><span>35%</span></div><div class="track"><div class="fill b" style="width:35%"></div></div></div>
+              <div class="cat"><div><span data-i18n="goal">Savings goal</span><span>85%</span></div><div class="track"><div class="fill s" style="width:85%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="values">
+        <div class="val"><h3 data-i18n="t1">Minimalist</h3><p data-i18n="v1">Clean pages with only what you need. No clutter, no setup marathon: open it and start writing.</p></div>
+        <div class="val"><h3 data-i18n="t2">Functional</h3><p data-i18n="v2">Linked databases, categories, totals and progress bars that calculate themselves as you add entries.</p></div>
+        <div class="val"><h3 data-i18n="t3">Aesthetic</h3><p data-i18n="v3">A calm, neutral design you will actually enjoy opening every day, on desktop, tablet and phone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="templates">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label" data-i18n="colLabel">The collection</span><h2 data-i18n="colTitle">Eight templates</h2></div>
+        <div class="filters" role="group" data-i18n-aria="filterAria" aria-label="Filter templates">
+          <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span data-i18n="fAll">All</span> · 8</button>
+          <button type="button" id="f-fin" data-filter="finance" aria-pressed="false"><span data-i18n="fFin">Finance</span> · 5</button>
+          <button type="button" id="f-prod" data-filter="productivity" aria-pressed="false"><span data-i18n="fProd">Productivity</span> · 2</button>
+          <button type="button" id="f-biz" data-filter="business" aria-pressed="false"><span data-i18n="fBiz">Business</span> · 1</button>
+        </div>
+      </div>
+
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="products">
+        <a class="prod" data-cat="finance" href="https://www.etsy.com/listing/4479858367" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p1">Monthly Budget Planner</span></div><div class="bars"><span style="height:60%"></span><span style="height:45%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:85%"></span><span style="height:50%"></span></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fFin">Finance</span><h3 data-i18n="p1">Monthly Budget Planner</h3><p class="prod-desc" data-i18n="p1d">Income and expense log with a budget vs. actual comparison.</p><div class="prod-foot"><span class="prod-price">MAD 60</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="finance" href="https://www.etsy.com/listing/4476134719" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p2">Expense Tracker</span></div><div class="rows"><div class="row"><span class="ln d"></span><span class="ln"></span><span class="ln"></span></div><div class="row"><span class="ln"></span><span class="ln s"></span><span class="ln"></span></div><div class="row"><span class="ln"></span><span class="ln"></span><span class="ln"></span></div><div class="row"><span class="ln"></span><span class="ln s"></span><span class="ln"></span></div><div class="row"><span class="ln"></span><span class="ln"></span><span class="ln"></span></div></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fFin">Finance</span><h3 data-i18n="p2">Expense Tracker</h3><p class="prod-desc" data-i18n="p2d">Daily expense journal with categories and receipts.</p><div class="prod-foot"><span class="prod-price">MAD 96</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="finance" href="https://www.etsy.com/listing/4491090884" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p3">Savings Planner</span></div><div style="display:flex;gap:10px;align-items:center;flex:1"><span class="ring"></span><div class="rows" style="flex:1"><span class="ln d"></span><span class="ln"></span><span class="ln s" style="width:70%"></span><span class="ln"></span></div></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fFin">Finance</span><h3 data-i18n="p3">Savings Planner</h3><p class="prod-desc" data-i18n="p3d">Financial goals and a milestone dashboard to watch them fill up.</p><div class="prod-foot"><span class="prod-price">MAD 72</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="finance" href="https://www.etsy.com/listing/4476010453" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p4">Team Budget Tracker</span></div><div class="blocks"><div><span class="ln d"></span><span class="ln"></span></div><div><span class="ln d"></span><span class="ln s"></span></div><div><span class="ln d"></span><span class="ln"></span></div></div><div class="bars" style="flex:.8"><span style="height:40%"></span><span style="height:70%"></span><span style="height:55%"></span><span style="height:80%"></span></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fFin">Finance</span><h3 data-i18n="p4">Team Budget Tracker</h3><p class="prod-desc" data-i18n="p4d">Income and expense planner with a financial dashboard for teams.</p><div class="prod-foot"><span class="prod-price">MAD 120</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="finance" href="https://www.etsy.com/listing/4475961524" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p5">Employee Budget Plan</span></div><div class="rows"><div class="row"><span class="ln d"></span><span class="ln"></span><span class="ln s"></span></div><div class="row"><span class="ln d"></span><span class="ln"></span><span class="ln"></span></div><div class="row"><span class="ln d"></span><span class="ln"></span><span class="ln s"></span></div></div><div class="track" style="margin-top:auto"><div class="fill s" style="width:62%"></div></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fFin">Finance</span><h3 data-i18n="p5">Employee Budget Plan</h3><p class="prod-desc" data-i18n="p5d">Expense tracking for HR and finance teams, per employee.</p><div class="prod-foot"><span class="prod-price">MAD 96</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="productivity" href="https://www.etsy.com/listing/4498673801" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p6">Second Brain 2026</span></div><div class="blocks" style="grid-template-columns:repeat(2,1fr)"><div><span class="ln d" style="width:60%"></span><span class="ln"></span></div><div><span class="ln d" style="width:50%"></span><span class="ln"></span></div><div><span class="ln d" style="width:70%"></span><span class="ln s"></span></div><div><span class="ln d" style="width:40%"></span><span class="ln"></span></div></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fProd">Productivity</span><h3 data-i18n="p6">Second Brain 2026</h3><p class="prod-desc" data-i18n="p6d">PARA method with an idea vault, projects and a reading list.</p><div class="prod-foot"><span class="prod-price">MAD 120</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="productivity" href="https://www.etsy.com/listing/4491221586" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p7">University Student Planner</span></div><div class="rows"><span class="ln d" style="width:55%"></span><span class="ln"></span><span class="ln"></span></div><div class="week"><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fProd">Productivity</span><h3 data-i18n="p7">University Student Planner</h3><p class="prod-desc" data-i18n="p7d">Courses, grades, assignments and a habit tracker for 2026.</p><div class="prod-foot"><span class="prod-price">MAD 60</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+        <a class="prod" data-cat="business" href="https://www.etsy.com/listing/4479757042" target="_blank" rel="noopener">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-h"><i></i><span data-i18n="p8">Freelancer Dashboard</span></div><div class="blocks"><div><span class="ln d"></span><span class="ln"></span><span class="ln"></span></div><div><span class="ln d"></span><span class="ln s"></span></div><div><span class="ln d"></span><span class="ln"></span><span class="ln s"></span><span class="ln"></span></div></div></div></div>
+          <div class="prod-info"><span class="prod-cat" data-i18n="fBiz">Business</span><h3 data-i18n="p8">Freelancer Dashboard</h3><p class="prod-desc" data-i18n="p8d">Clients, projects, invoices and payments for small businesses.</p><div class="prod-foot"><span class="prod-price">MAD 84</span><span class="prod-link" data-i18n="view">View on Etsy</span></div></div>
+        </a>
+      </div>
+      <p class="fine" data-i18n="fine">Prices in Moroccan dirhams (MAD). Etsy shows the price in your own currency. All templates are digital downloads: nothing is shipped.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label" data-i18n="howLabel">How it works</span><h2 data-i18n="howTitle">Ready in minutes</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3 data-i18n="s1t">Buy on Etsy</h3><p data-i18n="s1p">Pick a template and check out securely through Etsy.</p></div>
+        <div class="step"><div class="step-n">2</div><h3 data-i18n="s2t">Download instantly</h3><p data-i18n="s2p">Your digital file is available in your Etsy purchases right after payment.</p></div>
+        <div class="step"><div class="step-n">3</div><h3 data-i18n="s3t">Duplicate into Notion</h3><p data-i18n="s3p">Open the template link, add it to your own Notion workspace and start filling it in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <span class="label" data-i18n="fLabel">Zmatador on Etsy</span>
+      <h2 data-i18n="fTitle" style="margin-top:12px">Give your Notion a plan</h2>
+      <p data-i18n="fSub">Finance, studies or freelance work: choose the template that fits your month and start today.</p>
+      <div class="cta-row"><a class="btn btn-dark" href="https://zmatador.etsy.com" target="_blank" rel="noopener"><span data-i18n="navCta">Visit the Etsy shop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer><span data-i18n="foot1">Zmatador · Smart Notion Templates</span><span data-i18n="foot2">Tangier, Morocco</span></footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var FR = {
+    navCta: "Visiter la boutique Etsy",
+    eyebrow: "Boostez votre productivité",
+    h1: "Modèles Notion intelligents",
+    lede: "Des espaces Notion prêts à l’emploi pour votre budget, vos études et votre activité freelance. Dupliquez le modèle, entrez vos chiffres, et les tableaux de bord se mettent à jour tout seuls.",
+    cta1: "Voir les 8 modèles",
+    cta2: "Acheter sur Etsy",
+    t1: "Minimaliste", t2: "Fonctionnel", t3: "Esthétique",
+    mockAria: "Aperçu d’un tableau de bord budgétaire Notion avec revenus, dépenses, épargne et dépenses par catégorie",
+    mockPath: "Espace de travail / Finances / Budget mensuel",
+    mockTitle: "Budget mensuel",
+    k1: "Revenus", k2: "Dépensé", k3: "Épargné",
+    th1: "Dépense", th2: "Catégorie", th3: "Montant",
+    r1: "Courses", r2: "Internet", r3: "Billet de train", r4: "Fonds d’urgence",
+    c1: "Alimentation", c2: "Factures", c3: "Transport", c4: "Épargne",
+    goal: "Objectif d’épargne",
+    v1: "Des pages épurées avec seulement l’essentiel. Pas de fouillis, pas d’installation interminable : ouvrez et commencez à écrire.",
+    v2: "Des bases de données reliées, des catégories, des totaux et des barres de progression qui se calculent seuls à chaque ajout.",
+    v3: "Un design calme et neutre que vous aurez plaisir à ouvrir chaque jour, sur ordinateur, tablette et téléphone.",
+    colLabel: "La collection", colTitle: "Huit modèles",
+    filterAria: "Filtrer les modèles",
+    fAll: "Tous", fFin: "Finances", fProd: "Productivité", fBiz: "Business",
+    p1: "Budget mensuel", p1d: "Journal des revenus et dépenses, avec comparaison budget prévu / réel.",
+    p2: "Suivi des dépenses", p2d: "Journal des dépenses quotidiennes avec catégories et reçus.",
+    p3: "Planificateur d’épargne", p3d: "Objectifs financiers et tableau de bord des étapes pour les voir se remplir.",
+    p4: "Budget d’équipe", p4d: "Planificateur de revenus et dépenses avec tableau de bord financier pour les équipes.",
+    p5: "Budget des employés", p5d: "Suivi des dépenses pour les équipes RH et Finance, par employé.",
+    p6: "Second Brain 2026", p6d: "Méthode PARA avec coffre à idées, projets et liste de lecture.",
+    p7: "Agenda étudiant universitaire", p7d: "Cours, notes, devoirs et suivi des habitudes pour 2026.",
+    p8: "Tableau de bord freelance", p8d: "Clients, projets, factures et paiements pour les petites entreprises.",
+    view: "Voir sur Etsy",
+    fine: "Prix en dirhams marocains (MAD). Etsy affiche le prix dans votre devise. Tous les modèles sont des téléchargements numériques : rien n’est expédié.",
+    howLabel: "Comment ça marche", howTitle: "Prêt en quelques minutes",
+    s1t: "Achetez sur Etsy", s1p: "Choisissez un modèle et payez en toute sécurité via Etsy.",
+    s2t: "Téléchargez tout de suite", s2p: "Votre fichier numérique est disponible dans vos achats Etsy juste après le paiement.",
+    s3t: "Dupliquez dans Notion", s3p: "Ouvrez le lien du modèle, ajoutez-le à votre espace Notion et commencez à le remplir.",
+    fLabel: "Zmatador sur Etsy", fTitle: "Donnez un plan à votre Notion",
+    fSub: "Finances, études ou freelance : choisissez le modèle qui correspond à votre mois et commencez dès aujourd’hui.",
+    foot1: "Zmatador · Modèles Notion intelligents", foot2: "Tanger, Maroc"
+  };
+
+  var page = document.getElementById("page");
+  var nodes = page.querySelectorAll("[data-i18n]");
+  var ariaNodes = page.querySelectorAll("[data-i18n-aria]");
+  var EN = {};
+  nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (!(k in EN)) EN[k] = n.innerHTML; });
+  ariaNodes.forEach(function (n) { EN[n.getAttribute("data-i18n-aria")] = n.getAttribute("aria-label"); });
+
+  function apply(lang) {
+    var dict = lang === "fr" ? FR : EN;
+    nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (dict[k] !== undefined) n.innerHTML = dict[k]; });
+    ariaNodes.forEach(function (n) { var k = n.getAttribute("data-i18n-aria"); if (dict[k] !== undefined) n.setAttribute("aria-label", dict[k]); });
+    page.setAttribute("lang", lang);
+    document.documentElement.setAttribute("lang", lang);
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    try { localStorage.setItem("zm-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      apply(lang);
+      try { history.replaceState(null, "", "#" + lang); } catch (e) {}
+    });
+  });
+  var start = "en";
+  if (location.hash === "#fr") start = "fr";
+  else if (location.hash !== "#en") { try { if (localStorage.getItem("zm-lang") === "fr") start = "fr"; } catch (e) {} }
+  if (start === "fr") apply("fr");
+  window.addEventListener("hashchange", function () { if (location.hash === "#fr") apply("fr"); else if (location.hash === "#en") apply("en"); });
+
+  var cards = page.querySelectorAll(".prod");
+  page.querySelectorAll(".filters button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter");
+      page.querySelectorAll(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      var shown = 0;
+      cards.forEach(function (c) { var on = f === "all" || c.getAttribute("data-cat") === f; c.hidden = !on; if (on) shown++; });
+      var fr = page.getAttribute("lang") === "fr";
+      document.getElementById("filter-status").textContent = shown + (fr ? (shown > 1 ? " modèles affichés" : " modèle affiché") : (shown > 1 ? " templates shown" : " template shown"));
+    });
+  });
+})();
+</script>
+</body>
+</html>

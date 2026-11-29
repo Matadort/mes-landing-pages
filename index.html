@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zakariyae A. — réseaux et systèmes, et modèles Notion Zmatador.">
+<title>Zakariyae · Projets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one short column, two project cards that link to the full landing pages */
+:root {
+  --bg: #F4F5F7; --card: #FFFFFF; --ink: #15181E; --ink-2: #545B68; --line: #DDE1E7;
+  --blue: #0A5BC4; --stone: #23211E;
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0F1115; --card: #171A20; --ink: #E9ECF1; --ink-2: #A2A9B6; --line: #2A2F38; --blue: #5B9DF0; --stone: #EDE8DF; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
+main { max-width: 760px; margin-inline: auto; padding-block: 72px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kicker { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.2; margin: 10px 0 12px; text-wrap: balance; }
+.lede { color: var(--ink-2); max-width: 34em; margin: 0; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.card { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; text-decoration: none; color: inherit; min-height: 44px; transition: border-color .2s ease, transform .2s ease; }
+.card:hover { transform: translateY(-2px); }
+.card.net:hover { border-color: var(--blue); }
+.card.zm:hover { border-color: var(--stone); }
+.tag { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.card h2 { font-size: 1.25rem; margin: 0; }
+.card p { margin: 0; color: var(--ink-2); font-size: .95rem; flex: 1; }
+.go { font-weight: 600; font-size: .92rem; }
+.net .go { color: var(--blue); }
+.langs { font-family: var(--mono); font-size: .75rem; color: var(--ink-2); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+footer { margin-top: 48px; font-size: .82rem; color: var(--ink-2); }
+@media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="kicker">Tanger · Maroc</span>
+  <h1>Zakariyae A.</h1>
+  <p class="lede">Technicien réseaux et systèmes, et créateur de modèles Notion. Choisissez le projet qui vous intéresse.</p>
+  <div class="cards">
+    <a class="card net" href="reseaux/">
+      <span class="tag">Services freelance</span>
+      <h2>Réseaux &amp; systèmes</h2>
+      <p>Simulation de réseaux sur Cisco Packet Tracer, rapports techniques et sites WordPress, sur Khamsat et Mostaql.</p>
+      <span class="langs">العربية · Français</span>
+      <span class="go">Voir la page →</span>
+    </a>
+    <a class="card zm" href="zmatador/">
+      <span class="tag">Boutique Etsy</span>
+      <h2>Zmatador</h2>
+      <p>Huit modèles Notion pour gérer votre budget, vos études et votre activité freelance.</p>
+      <span class="langs">English · Français</span>
+      <span class="go">Voir la page →</span>
+    </a>
+  </div>
+  <footer>© 2026 Zakariyae A.</footer>
+</main>
+</body>
+</html>
